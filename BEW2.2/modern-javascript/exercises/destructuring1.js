@@ -20,16 +20,15 @@ console.log(father)
 const arr1 = [1, 2, 3]; 
 const arr2 = [4, 5, 6];
 const arr3 = [...arr1 , ...arr2];
-const arr4 = [arr1];
+const arr4 = [...arr1];
 
 console.log(arr3)
 console.log(arr4)
 
 // 3. Destructuring and Spread Together
 const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-const [a , b , c , d , e , ...rest] = numbers
+const [a , b , c , d , e , ...secondHalf] = numbers
 const firstHalf = [a , b , c , d, e]
-const secondHalf = [...rest]
 console.log(firstHalf)
 console.log(secondHalf)
 
