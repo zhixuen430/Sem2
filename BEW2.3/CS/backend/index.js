@@ -1,0 +1,19 @@
+const express = require("express")
+const mongoose = require("mongoose")
+const venue_routes = require("./routes/venue_routes")
+require("dotenv").config()
+
+const app = express()
+const PORT = 3000
+
+app.use('/venues', venue_routes)
+
+mongoose
+    .connect(process.env.MONGODB_URI)
+    .then(() => {
+        console.log("MongoDb Connected")
+        app.listen(PORT, () => {
+            console.log(`Server is running at http://localhost:${PORT}`)
+        })
+    })
+    .catch((e) => console.log(e))
