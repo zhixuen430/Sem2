@@ -1,12 +1,14 @@
 const express = require("express")
 const mongoose = require("mongoose")
 const venue_routes = require("./routes/venue_routes")
+const event_routes = require("./routes/event_routes")
 require("dotenv").config()
 
 const app = express()
 const PORT = 3000
 
 app.use('/venues', venue_routes)
+app.use('/events', event_routes)
 
 mongoose
     .connect(process.env.MONGODB_URI)

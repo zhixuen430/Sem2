@@ -1,10 +1,10 @@
 info:
-  name: Update Event
+  name: Create Venue
   type: http
-  seq: 4
+  seq: 1
 
 http:
-  method: PUT
+  method: POST
   url: http://localhost:3000/venue/
   body:
     type: json

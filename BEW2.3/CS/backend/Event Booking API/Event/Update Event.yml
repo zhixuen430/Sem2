@@ -1,14 +1,11 @@
 info:
-  name: Create Event
+  name: Update Event
   type: http
-  seq: 3
+  seq: 4
 
 http:
-  method: POST
-  url: http://localhost:3000/venue/
-  body:
-    type: json
-    data: ""
+  method: PUT
+  url: http://localhost:3000/events
   auth: inherit
 
 settings:

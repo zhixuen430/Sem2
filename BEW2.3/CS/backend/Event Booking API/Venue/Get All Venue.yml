@@ -1,14 +1,11 @@
 info:
-  name: Delete Event
+  name: Get All Venue
   type: http
-  seq: 5
+  seq: 1
 
 http:
-  method: DELETE
-  url: http://localhost:3000/venue/
-  body:
-    type: json
-    data: ""
+  method: GET
+  url: http://localhost:3000/venues
   auth: inherit
 
 settings:
