@@ -1,5 +1,6 @@
 const Booking = require("../models/Booking")
 const Event = require("../models/Event")
+const Venue = require("../models/Venue")
 
 exports.allBookings = async (req, res) => {
     try{
@@ -60,6 +61,36 @@ exports.createBooking = async (req, res) => {
             return res.status(404).json({ error: "Event not found"})
         }
 
+        // Check past event
+
+        if(event.date < new Date()){
+            return res.status(400).json({ error: "Cannot book a past event"})
+        }
+
+        const venue = await Venue.findById(event.venue)
+
+        if(!venue){
+            return res.status(404).json({ error: "Venue not found"})
+        }
+
+        // Find existing tickets for this event
+
+        const bookings = await Booking.find({ event: event._id})
+
+        // Calculate total tickets
+
+        const totalTickets = bookings.reduce((total, booking) => {
+            return total + booking.tickets
+        }, 0)
+
+        // Check venue capacity
+
+        if(totalTickets + req.body.tickets > venue.capacity){
+            return res.status(400).json({ error: "Not enough seats available"})
+        }
+
+        // Create booking
+        
         const newBookings = new Booking({
             event: req.body.event,
             user: req.user._id,

@@ -1,11 +1,11 @@
 info:
-  name: Delete Event
+  name: Get Event By Id
   type: http
-  seq: 5
+  seq: 2
 
 http:
-  method: DELETE
-  url: http://localhost:3000/events
+  method: GET
+  url: http://localhost:3000/events/6b336b78475d6f3b0276b5b9
   auth: inherit
 
 settings:

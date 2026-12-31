@@ -1,0 +1,21 @@
+info:
+  name: Delete Venue
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: http://localhost:3000/venues/6b336b78475d6f3b0276b5b4
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjMzNmI3ODQ3NWQ2ZjNiMDI3NmI1YzYiLCJpYXQiOjE3OTg1NDA4NzcsImV4cCI6MTc5ODYyNzI3N30.kMbIFhWjvfH6FjfN2owkXU_AlkfLveq8lL_4MJ0-sEc
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

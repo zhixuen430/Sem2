@@ -1,0 +1,29 @@
+info:
+  name: Create Event
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:3000/events
+  body:
+    type: json
+    data: |-
+      {
+          "title": "Test Event",
+          "description": "Testing invalid venue",
+          "category": "InvalidCategory",
+          "date": "2027-03-15",
+          "price": 200,
+          "venue": "6b35dd1c89bc147e2232a587"
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjM1ZGQxYzg5YmMxNDdlMjIzMmE1OTgiLCJpYXQiOjE3OTg2OTI0NDQsImV4cCI6MTc5ODc3ODg0NH0.Kf1UFVRllUwO5ZUQcDTIpq_mAirNICGBhY-ZcH2x9-M
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

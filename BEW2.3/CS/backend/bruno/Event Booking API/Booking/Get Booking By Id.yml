@@ -1,0 +1,18 @@
+info:
+  name: Get Booking By Id
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: http://localhost:3000/bookings/6b34c80a4e31a38b15d2a7d5
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjM0YzgwYTRlMzFhMzhiMTVkMmE3Y2MiLCJpYXQiOjE3OTg2MjE5NDYsImV4cCI6MTc5ODcwODM0Nn0.oRQoicjBUrF3mnRiTzYJfDkWajCobRlQV6EnAXvq7is
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

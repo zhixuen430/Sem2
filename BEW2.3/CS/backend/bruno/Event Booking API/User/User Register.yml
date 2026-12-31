@@ -1,11 +1,19 @@
 info:
-  name: User Login
+  name: User Register
   type: http
-  seq: 2
+  seq: 1
 
 http:
   method: POST
   url: http://localhost:3000/user/register
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Amanda",
+        "email": "amanda@example.com",
+        "password": "amanda123"
+      }
   auth: inherit
 
 settings:

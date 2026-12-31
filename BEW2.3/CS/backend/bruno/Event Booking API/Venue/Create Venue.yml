@@ -1,0 +1,27 @@
+info:
+  name: Create Venue
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:3000/venues/
+  body:
+    type: json
+    data: |-
+      {
+          "name": "Harbourfront Hall",
+          "address": "12 Weld Quay",
+          "city": "George Town",
+          "capacity": 350
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjM1ZGQxYzg5YmMxNDdlMjIzMmE1OTgiLCJpYXQiOjE3OTg2OTI0NDQsImV4cCI6MTc5ODc3ODg0NH0.Kf1UFVRllUwO5ZUQcDTIpq_mAirNICGBhY-ZcH2x9-M
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

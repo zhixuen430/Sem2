@@ -5,7 +5,14 @@ info:
 
 http:
   method: GET
-  url: http://localhost:3000/events
+  url: http://localhost:3000/events?from=2027-02-01&to=2027-02-28
+  params:
+    - name: from
+      value: 2027-02-01
+      type: query
+    - name: to
+      value: 2027-02-28
+      type: query
   auth: inherit
 
 settings:

@@ -1,4 +1,5 @@
 const Venue = require("../models/Venue")
+const Event = require("../models/Event")
 
 exports.getAllVenue = async (req, res) => {
     res.json(await Venue.find())
@@ -51,11 +52,22 @@ exports.updateVenue = async (req, res) => {
 exports.deleteVenue = async (req, res) => {
     try{
         const venueId = req.params.id
-        const venue = await Venue.findByIdAndDelete(venueId)
+        const venue = await Venue.findById(venueId)
 
         if(!venue) {
             return res.status(404).json({ error: "Venue not found"})
         }
+
+        // Check if the venue has events
+
+        const events = await Event.find({ venue: venue._id})
+
+        if(events.length > 0){
+            return res.status(400).json({ error: "Cannot delete venue because it still has events"})
+        }
+
+        await venue.deleteOne()
+
         const existingVenue = await Venue.find()
 
         const response = {

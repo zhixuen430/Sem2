@@ -1,11 +1,11 @@
 info:
-  name: Create Venue
+  name: Get Venue By ID
   type: http
   seq: 1
 
 http:
-  method: POST
-  url: http://localhost:3000/venue/
+  method: GET
+  url: http://localhost:3000/venues/6b336b78475d6f3b0276b5b5
   body:
     type: json
     data: ""
